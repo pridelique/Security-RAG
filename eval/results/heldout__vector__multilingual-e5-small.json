@@ -1,0 +1,180 @@
+{
+ "mode": "vector",
+ "model": "intfloat/multilingual-e5-small",
+ "ms_per_query": 48.8,
+ "per_question": [
+  {
+   "id": "h01",
+   "lang": "th",
+   "type": "cross",
+   "rank": null,
+   "top": [
+    "notes:notes/07-file-upload.md#5",
+    "notes:notes/07-file-upload.md#2",
+    "notes:notes/07-file-upload.md#3"
+   ]
+  },
+  {
+   "id": "h02",
+   "lang": "th",
+   "type": "cross",
+   "rank": null,
+   "top": [
+    "notes:notes/04-access-control.md#1",
+    "notes:notes/04-access-control.md#2",
+    "notes:notes/03-authentication.md#1"
+   ]
+  },
+  {
+   "id": "h03",
+   "lang": "th",
+   "type": "cross",
+   "rank": 4,
+   "top": [
+    "notes:notes/01-sql-injection.md#4",
+    "notes:notes/01-sql-injection.md#0",
+    "notes:notes/01-sql-injection.md#3"
+   ]
+  },
+  {
+   "id": "h04",
+   "lang": "th",
+   "type": "cross",
+   "rank": 9,
+   "top": [
+    "notes:tools/gitleaks.md#2",
+    "notes:notes/05-csrf.md#1",
+    "notes:notes/01-sql-injection.md#1"
+   ]
+  },
+  {
+   "id": "h05",
+   "lang": "th",
+   "type": "cross",
+   "rank": 2,
+   "top": [
+    "notes:notes/08-ssrf.md#0",
+    "owasp:CORS_Security_Cheat_Sheet.md#3",
+    "notes:notes/05-csrf.md#1"
+   ]
+  },
+  {
+   "id": "h06",
+   "lang": "th",
+   "type": "cross",
+   "rank": null,
+   "top": [
+    "notes:notes/06-path-traversal.md#1",
+    "notes:notes/05-csrf.md#1",
+    "notes:notes/02-xss.md#3"
+   ]
+  },
+  {
+   "id": "h07",
+   "lang": "th",
+   "type": "cross",
+   "rank": null,
+   "top": [
+    "notes:notes/07-file-upload.md#4",
+    "notes:notes/06-path-traversal.md#1",
+    "notes:notes/04-access-control.md#2"
+   ]
+  },
+  {
+   "id": "h08",
+   "lang": "th",
+   "type": "cross",
+   "rank": 7,
+   "top": [
+    "notes:notes/04-access-control.md#2",
+    "notes:notes/07-file-upload.md#2",
+    "notes:notes/04-access-control.md#1"
+   ]
+  },
+  {
+   "id": "h09",
+   "lang": "th",
+   "type": "cross",
+   "rank": null,
+   "top": [
+    "notes:notes/04-access-control.md#2",
+    "notes:notes/04-access-control.md#1",
+    "notes:notes/06-path-traversal.md#1"
+   ]
+  },
+  {
+   "id": "h10",
+   "lang": "th",
+   "type": "cross",
+   "rank": 6,
+   "top": [
+    "notes:notes/01-sql-injection.md#5",
+    "notes:notes/01-sql-injection.md#6",
+    "owasp:Webhook_Security_Cheat_Sheet.md#15"
+   ]
+  },
+  {
+   "id": "h11",
+   "lang": "th",
+   "type": "cross",
+   "rank": null,
+   "top": [
+    "notes:notes/07-file-upload.md#8",
+    "notes:notes/07-file-upload.md#2",
+    "notes:notes/01-sql-injection.md#4"
+   ]
+  },
+  {
+   "id": "h12",
+   "lang": "th",
+   "type": "cross",
+   "rank": null,
+   "top": [
+    "notes:notes/05-csrf.md#0",
+    "notes:notes/06-path-traversal.md#1",
+    "notes:notes/05-csrf.md#1"
+   ]
+  },
+  {
+   "id": "h13",
+   "lang": "th",
+   "type": "cross",
+   "rank": 3,
+   "top": [
+    "owasp:User_Privacy_Protection_Cheat_Sheet.md#2",
+    "owasp:Transport_Layer_Security_Cheat_Sheet.md#21",
+    "owasp:HTTP_Strict_Transport_Security_Cheat_Sheet.md#0"
+   ]
+  },
+  {
+   "id": "h14",
+   "lang": "th",
+   "type": "cross",
+   "rank": 7,
+   "top": [
+    "notes:notes/06-path-traversal.md#1",
+    "notes:notes/04-access-control.md#1",
+    "notes:tools/exiftool.md#0"
+   ]
+  },
+  {
+   "id": "h16",
+   "lang": "th",
+   "type": "cross",
+   "rank": 9,
+   "top": [
+    "owasp:REST_Security_Cheat_Sheet.md#6",
+    "notes:notes/08-ssrf.md#0",
+    "notes:tools/gitleaks.md#2"
+   ]
+  }
+ ],
+ "overall": {
+  "hit@1": 0.0,
+  "hit@3": 0.13333333333333333,
+  "hit@5": 0.2,
+  "hit@10": 0.5333333333333333,
+  "mrr@10": 0.1171957671957672,
+  "n": 15
+ }
+}

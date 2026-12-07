@@ -1,0 +1,719 @@
+{
+ "mode": "hybrid-bal",
+ "model": "intfloat/multilingual-e5-small",
+ "ms_per_query": 79.4,
+ "per_question": [
+  {
+   "id": "n01",
+   "lang": "th",
+   "type": "concept",
+   "rank": 2,
+   "top": [
+    "owasp:Session_Management_Cheat_Sheet.md#16",
+    "notes:notes/05-csrf.md#2",
+    "cwe:CWE-1275"
+   ]
+  },
+  {
+   "id": "n02",
+   "lang": "th",
+   "type": "how",
+   "rank": 1,
+   "top": [
+    "owasp:Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.md#3",
+    "notes:notes/05-csrf.md#1",
+    "owasp:Symfony_Cheat_Sheet.md#2"
+   ]
+  },
+  {
+   "id": "n03",
+   "lang": "th",
+   "type": "concept",
+   "rank": 1,
+   "top": [
+    "notes:notes/05-csrf.md#4",
+    "owasp:Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.md#0",
+    "notes:notes/05-csrf.md#0"
+   ]
+  },
+  {
+   "id": "n04",
+   "lang": "th",
+   "type": "how",
+   "rank": 2,
+   "top": [
+    "owasp:NPM_Security_Cheat_Sheet.md#17",
+    "notes:notes/03-authentication.md#2",
+    "notes:notes/03-authentication.md#3"
+   ]
+  },
+  {
+   "id": "n05",
+   "lang": "th",
+   "type": "concept",
+   "rank": 1,
+   "top": [
+    "owasp:Forgot_Password_Cheat_Sheet.md#6",
+    "notes:notes/03-authentication.md#3",
+    "owasp:Forgot_Password_Cheat_Sheet.md#0"
+   ]
+  },
+  {
+   "id": "n06",
+   "lang": "th",
+   "type": "concept",
+   "rank": 1,
+   "top": [
+    "owasp:Insecure_Direct_Object_Reference_Prevention_Cheat_Sheet.md#0",
+    "notes:notes/04-access-control.md#2",
+    "owasp:Authorization_Regression_Testing_Cheat_Sheet.md#4"
+   ]
+  },
+  {
+   "id": "n07",
+   "lang": "th",
+   "type": "how",
+   "rank": 1,
+   "top": [
+    "notes:notes/07-file-upload.md#5",
+    "notes:notes/07-file-upload.md#7",
+    "notes:notes/07-file-upload.md#6"
+   ]
+  },
+  {
+   "id": "n08",
+   "lang": "th",
+   "type": "concept",
+   "rank": 1,
+   "top": [
+    "notes:notes/07-file-upload.md#6",
+    "notes:notes/07-file-upload.md#7",
+    "notes:notes/07-file-upload.md#8"
+   ]
+  },
+  {
+   "id": "n09",
+   "lang": "th",
+   "type": "how",
+   "rank": 1,
+   "top": [
+    "notes:notes/06-path-traversal.md#1",
+    "assessment:METHODOLOGY.md#13",
+    "cwe:CWE-626"
+   ]
+  },
+  {
+   "id": "n10",
+   "lang": "th",
+   "type": "how",
+   "rank": 1,
+   "top": [
+    "notes:notes/01-sql-injection.md#5",
+    "notes:notes/01-sql-injection.md#6",
+    "ctf:1-cylab-academy/web/more-sqli.md#0"
+   ]
+  },
+  {
+   "id": "n11",
+   "lang": "th",
+   "type": "concept",
+   "rank": 1,
+   "top": [
+    "notes:notes/01-sql-injection.md#3",
+    "notes:notes/01-sql-injection.md#0",
+    "owasp:Injection_Prevention_Cheat_Sheet.md#1"
+   ]
+  },
+  {
+   "id": "n12",
+   "lang": "th",
+   "type": "how",
+   "rank": 1,
+   "top": [
+    "notes:notes/08-ssrf.md#0",
+    "owasp:Server_Side_Request_Forgery_Prevention_Cheat_Sheet.md#6",
+    "owasp:Server_Side_Request_Forgery_Prevention_Cheat_Sheet.md#5"
+   ]
+  },
+  {
+   "id": "n13",
+   "lang": "en",
+   "type": "concept",
+   "rank": 1,
+   "top": [
+    "notes:notes/08-ssrf.md#1",
+    "owasp:Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.md#30",
+    "owasp:Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.md#32"
+   ]
+  },
+  {
+   "id": "n14",
+   "lang": "th",
+   "type": "how",
+   "rank": 1,
+   "top": [
+    "notes:tools/gitleaks.md#0",
+    "notes:tools/gitleaks.md#1",
+    "notes:tools/gitleaks.md#2"
+   ]
+  },
+  {
+   "id": "n15",
+   "lang": "th",
+   "type": "concept",
+   "rank": 1,
+   "top": [
+    "notes:tools/gitleaks.md#2",
+    "assessment:minxag/audit-findings.md#19",
+    "assessment:minxag/report.md#16"
+   ]
+  },
+  {
+   "id": "n16",
+   "lang": "th",
+   "type": "how",
+   "rank": 1,
+   "top": [
+    "notes:tools/exiftool.md#0",
+    "ctf:1-cylab-academy/forensics/information.md#0",
+    "notes:notes/07-file-upload.md#5"
+   ]
+  },
+  {
+   "id": "n17",
+   "lang": "th",
+   "type": "how",
+   "rank": 1,
+   "top": [
+    "notes:tools/cyberchef.md#0",
+    "ctf:1-cylab-academy/crypto/mod-26.md#0",
+    "notes:tools/exiftool.md#0"
+   ]
+  },
+  {
+   "id": "n18",
+   "lang": "th",
+   "type": "how",
+   "rank": 1,
+   "top": [
+    "notes:tools/burp-suite.md#1",
+    "ctf:1-cylab-academy/web/trickster.md#0",
+    "notes:tools/burp-suite.md#0"
+   ]
+  },
+  {
+   "id": "n19",
+   "lang": "th",
+   "type": "how",
+   "rank": 1,
+   "top": [
+    "notes:notes/02-xss.md#2",
+    "owasp:DOM_based_XSS_Prevention_Cheat_Sheet.md#26",
+    "notes:notes/02-xss.md#3"
+   ]
+  },
+  {
+   "id": "n20",
+   "lang": "th",
+   "type": "concept",
+   "rank": 1,
+   "top": [
+    "owasp:Content_Security_Policy_Cheat_Sheet.md#16",
+    "owasp:HTTP_Headers_Cheat_Sheet.md#10",
+    "owasp:Content_Security_Policy_Cheat_Sheet.md#0"
+   ]
+  },
+  {
+   "id": "a01",
+   "lang": "th",
+   "type": "cross",
+   "rank": null,
+   "top": [
+    "owasp:Business_Logic_Security_Cheat_Sheet.md#2",
+    "cwe:CWE-602",
+    "owasp:Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.md#24"
+   ]
+  },
+  {
+   "id": "a03",
+   "lang": "th",
+   "type": "cross",
+   "rank": 1,
+   "top": [
+    "assessment:minxag/audit-findings.md#3",
+    "assessment:minxag/report.md#6",
+    "assessment:minxag/audit-findings.md#1"
+   ]
+  },
+  {
+   "id": "a04",
+   "lang": "en",
+   "type": "personal",
+   "rank": 1,
+   "top": [
+    "assessment:minxag/audit-findings.md#1",
+    "owasp:LLM_Prompt_Injection_Prevention_Cheat_Sheet.md#23",
+    "assessment:minxag/report.md#5"
+   ]
+  },
+  {
+   "id": "a05",
+   "lang": "th",
+   "type": "cross",
+   "rank": 1,
+   "top": [
+    "assessment:minxag/report.md#7",
+    "assessment:minxag/audit-findings.md#4",
+    "owasp:Clickjacking_Defense_Cheat_Sheet.md#14"
+   ]
+  },
+  {
+   "id": "a06",
+   "lang": "en",
+   "type": "personal",
+   "rank": 4,
+   "top": [
+    "owasp:Bot_Management_and_Anti-Automation_Cheat_Sheet.md#4",
+    "owasp:gRPC_Security_Cheat_Sheet.md#9",
+    "owasp:Bot_Management_and_Anti-Automation_Cheat_Sheet.md#2"
+   ]
+  },
+  {
+   "id": "a07",
+   "lang": "th",
+   "type": "cross",
+   "rank": null,
+   "top": [
+    "notes:notes/02-xss.md#2",
+    "owasp:Django_Security_Cheat_Sheet.md#3",
+    "notes:notes/07-file-upload.md#5"
+   ]
+  },
+  {
+   "id": "a08",
+   "lang": "en",
+   "type": "personal",
+   "rank": 2,
+   "top": [
+    "owasp:File_Upload_Cheat_Sheet.md#6",
+    "notes:notes/07-file-upload.md#2",
+    "notes:notes/07-file-upload.md#5"
+   ]
+  },
+  {
+   "id": "a09",
+   "lang": "th",
+   "type": "cross",
+   "rank": null,
+   "top": [
+    "notes:notes/04-access-control.md#1",
+    "owasp:Authorization_Cheat_Sheet.md#6",
+    "owasp:DotNet_Security_Cheat_Sheet.md#4"
+   ]
+  },
+  {
+   "id": "a10",
+   "lang": "en",
+   "type": "personal",
+   "rank": 1,
+   "top": [
+    "assessment:minxag/audit-findings.md#7",
+    "assessment:minxag/report.md#18",
+    "assessment:minxag/audit-findings.md#15"
+   ]
+  },
+  {
+   "id": "a11",
+   "lang": "th",
+   "type": "cross",
+   "rank": 1,
+   "top": [
+    "assessment:minxag/report.md#11",
+    "assessment:minxag/audit-findings.md#8",
+    "cwe:CWE-526"
+   ]
+  },
+  {
+   "id": "a12",
+   "lang": "en",
+   "type": "personal",
+   "rank": 1,
+   "top": [
+    "assessment:minxag/report.md#9",
+    "assessment:minxag/audit-findings.md#6",
+    "owasp:REST_Security_Cheat_Sheet.md#14"
+   ]
+  },
+  {
+   "id": "a13",
+   "lang": "th",
+   "type": "cross",
+   "rank": 1,
+   "top": [
+    "assessment:minxag/audit-findings.md#13",
+    "owasp:Multi_Tenant_Security_Cheat_Sheet.md#4",
+    "notes:notes/01-sql-injection.md#4"
+   ]
+  },
+  {
+   "id": "a15",
+   "lang": "th",
+   "type": "cross",
+   "rank": 2,
+   "top": [
+    "notes:tools/gitleaks.md#0",
+    "owasp:Attack_Surface_Analysis_Cheat_Sheet.md#5",
+    "owasp:Attack_Surface_Analysis_Cheat_Sheet.md#4"
+   ]
+  },
+  {
+   "id": "a16",
+   "lang": "en",
+   "type": "personal",
+   "rank": 1,
+   "top": [
+    "assessment:METHODOLOGY.md#21",
+    "assessment:METHODOLOGY.md#19",
+    "assessment:METHODOLOGY.md#22"
+   ]
+  },
+  {
+   "id": "a17",
+   "lang": "th",
+   "type": "cross",
+   "rank": 7,
+   "top": [
+    "owasp:Nodejs_Security_Cheat_Sheet.md#17",
+    "owasp:NPM_Security_Cheat_Sheet.md#12",
+    "owasp:Vulnerable_Dependency_Management_Cheat_Sheet.md#18"
+   ]
+  },
+  {
+   "id": "a18",
+   "lang": "en",
+   "type": "personal",
+   "rank": 1,
+   "top": [
+    "assessment:minxag/report.md#14",
+    "assessment:minxag/audit-findings.md#11",
+    "assessment:minxag/report.md#5"
+   ]
+  },
+  {
+   "id": "a19",
+   "lang": "th",
+   "type": "cross",
+   "rank": 1,
+   "top": [
+    "assessment:minxag/report.md#12",
+    "assessment:minxag/audit-findings.md#20",
+    "assessment:minxag/report.md#5"
+   ]
+  },
+  {
+   "id": "a20",
+   "lang": "th",
+   "type": "cross",
+   "rank": 1,
+   "top": [
+    "assessment:minxag/report.md#13",
+    "assessment:minxag/audit-findings.md#10",
+    "notes:notes/07-file-upload.md#7"
+   ]
+  },
+  {
+   "id": "c01",
+   "lang": "th",
+   "type": "personal",
+   "rank": 1,
+   "top": [
+    "ctf:1-cylab-academy/web/get-ahead.md#0",
+    "owasp:Clickjacking_Defense_Cheat_Sheet.md#13",
+    "ctf:1-cylab-academy/web/insp3ct0r.md#0"
+   ]
+  },
+  {
+   "id": "c02",
+   "lang": "en",
+   "type": "personal",
+   "rank": 1,
+   "top": [
+    "ctf:1-cylab-academy/web/insp3ct0r.md#0",
+    "ctf:1-cylab-academy/web/more-sqli.md#0",
+    "owasp:XSS_Filter_Evasion_Cheat_Sheet.md#28"
+   ]
+  },
+  {
+   "id": "c03",
+   "lang": "th",
+   "type": "cross",
+   "rank": 1,
+   "top": [
+    "ctf:1-cylab-academy/web/local-authority.md#0",
+    "notes:notes/02-xss.md#2",
+    "notes:notes/07-file-upload.md#7"
+   ]
+  },
+  {
+   "id": "c04",
+   "lang": "en",
+   "type": "personal",
+   "rank": 1,
+   "top": [
+    "ctf:1-cylab-academy/web/where-are-the-robots.md#0",
+    "owasp:Bot_Management_and_Anti-Automation_Cheat_Sheet.md#9",
+    "owasp:HTTP_Headers_Cheat_Sheet.md#21"
+   ]
+  },
+  {
+   "id": "c05",
+   "lang": "th",
+   "type": "cross",
+   "rank": 1,
+   "top": [
+    "notes:tools/cyberchef.md#0",
+    "notes:notes/06-path-traversal.md#1",
+    "ctf:1-cylab-academy/crypto/the-numbers.md#0"
+   ]
+  },
+  {
+   "id": "c06",
+   "lang": "th",
+   "type": "cross",
+   "rank": 1,
+   "top": [
+    "ctf:1-cylab-academy/crypto/the-numbers.md#0",
+    "notes:tools/cyberchef.md#0",
+    "ctf:1-cylab-academy/crypto/mod-26.md#0"
+   ]
+  },
+  {
+   "id": "c07",
+   "lang": "en",
+   "type": "personal",
+   "rank": 1,
+   "top": [
+    "ctf:1-cylab-academy/crypto/caesar.md#0",
+    "owasp:Session_Management_Cheat_Sheet.md#45",
+    "ctf:2-TUCTF2026/cryptography/notplayingfair.md#0"
+   ]
+  },
+  {
+   "id": "c08",
+   "lang": "th",
+   "type": "cross",
+   "rank": 1,
+   "top": [
+    "ctf:1-cylab-academy/web/cookies.md#0",
+    "notes:tools/burp-suite.md#1",
+    "notes:notes/03-authentication.md#1"
+   ]
+  },
+  {
+   "id": "c09",
+   "lang": "en",
+   "type": "personal",
+   "rank": 1,
+   "top": [
+    "ctf:1-cylab-academy/forensics/information.md#0",
+    "ctf:2-TUCTF2026/forensics/capture-the-wrapped.md#0",
+    "ctf:1-cylab-academy/web/get-ahead.md#0"
+   ]
+  },
+  {
+   "id": "c10",
+   "lang": "th",
+   "type": "cross",
+   "rank": 1,
+   "top": [
+    "ctf:1-cylab-academy/general/obedient-cat.md#0",
+    "notes:tools/exiftool.md#0",
+    "notes:tools/gitleaks.md#1"
+   ]
+  },
+  {
+   "id": "i01",
+   "lang": "en",
+   "type": "id",
+   "rank": 1,
+   "top": [
+    "cwe:CWE-918",
+    "cwe:CWE-691",
+    "cwe:CWE-1286"
+   ]
+  },
+  {
+   "id": "i02",
+   "lang": "en",
+   "type": "id",
+   "rank": 1,
+   "top": [
+    "cwe:CWE-79",
+    "cwe:CWE-601",
+    "cwe:CWE-1059"
+   ]
+  },
+  {
+   "id": "i03",
+   "lang": "en",
+   "type": "id",
+   "rank": 1,
+   "top": [
+    "cwe:CWE-352",
+    "cwe:CWE-691",
+    "cwe:CWE-480"
+   ]
+  },
+  {
+   "id": "i04",
+   "lang": "en",
+   "type": "id",
+   "rank": 1,
+   "top": [
+    "cwe:CWE-1004",
+    "cwe:CWE-691",
+    "cwe:CWE-393"
+   ]
+  },
+  {
+   "id": "i05",
+   "lang": "th",
+   "type": "id",
+   "rank": 1,
+   "top": [
+    "cwe:CWE-22",
+    "cwe:CWE-184",
+    "cwe:CWE-123"
+   ]
+  },
+  {
+   "id": "i06",
+   "lang": "en",
+   "type": "id",
+   "rank": 1,
+   "top": [
+    "cwe:CWE-917",
+    "cwe:CWE-670",
+    "cwe:CWE-480"
+   ]
+  },
+  {
+   "id": "i09",
+   "lang": "en",
+   "type": "id",
+   "rank": 1,
+   "top": [
+    "cwe:CWE-89",
+    "cwe:CWE-564",
+    "owasp:Injection_Prevention_Cheat_Sheet.md#1"
+   ]
+  },
+  {
+   "id": "i10",
+   "lang": "th",
+   "type": "id",
+   "rank": 1,
+   "top": [
+    "cwe:CWE-434",
+    "owasp:File_Upload_Cheat_Sheet.md#13",
+    "notes:notes/07-file-upload.md#8"
+   ]
+  },
+  {
+   "id": "o01",
+   "lang": "en",
+   "type": "concept",
+   "rank": 1,
+   "top": [
+    "owasp:Password_Storage_Cheat_Sheet.md#0",
+    "owasp:Password_Storage_Cheat_Sheet.md#10",
+    "owasp:Password_Storage_Cheat_Sheet.md#11"
+   ]
+  },
+  {
+   "id": "o02",
+   "lang": "th",
+   "type": "cross",
+   "rank": 1,
+   "top": [
+    "owasp:Password_Storage_Cheat_Sheet.md#5",
+    "owasp:Password_Storage_Cheat_Sheet.md#11",
+    "owasp:Password_Storage_Cheat_Sheet.md#4"
+   ]
+  },
+  {
+   "id": "o03",
+   "lang": "en",
+   "type": "concept",
+   "rank": 1,
+   "top": [
+    "owasp:JSON_Web_Token_Cheat_Sheet.md#12",
+    "owasp:JSON_Web_Token_Cheat_Sheet.md#13",
+    "owasp:REST_Security_Cheat_Sheet.md#4"
+   ]
+  },
+  {
+   "id": "o04",
+   "lang": "th",
+   "type": "cross",
+   "rank": 1,
+   "top": [
+    "owasp:XML_External_Entity_Prevention_Cheat_Sheet.md#1",
+    "owasp:XML_External_Entity_Prevention_Cheat_Sheet.md#3",
+    "notes:notes/07-file-upload.md#8"
+   ]
+  },
+  {
+   "id": "o05",
+   "lang": "th",
+   "type": "cross",
+   "rank": 2,
+   "top": [
+    "owasp:Content_Security_Policy_Cheat_Sheet.md#3",
+    "owasp:HTTP_Headers_Cheat_Sheet.md#17",
+    "owasp:HTTP_Headers_Cheat_Sheet.md#27"
+   ]
+  },
+  {
+   "id": "o06",
+   "lang": "en",
+   "type": "concept",
+   "rank": 1,
+   "top": [
+    "owasp:Server_Side_Template_Injection_Prevention_Cheat_Sheet.md#0",
+    "owasp:Server_Side_Template_Injection_Prevention_Cheat_Sheet.md#1",
+    "owasp:Server_Side_Template_Injection_Prevention_Cheat_Sheet.md#2"
+   ]
+  },
+  {
+   "id": "o07",
+   "lang": "th",
+   "type": "cross",
+   "rank": 5,
+   "top": [
+    "notes:notes/05-csrf.md#0",
+    "notes:notes/02-xss.md#1",
+    "notes:notes/05-csrf.md#1"
+   ]
+  },
+  {
+   "id": "o08",
+   "lang": "en",
+   "type": "concept",
+   "rank": 1,
+   "top": [
+    "owasp:AI_Agent_Security_Cheat_Sheet.md#0",
+    "owasp:AI_Agent_Security_Cheat_Sheet.md#2",
+    "owasp:Secure_Coding_with_AI_Cheat_Sheet.md#10"
+   ]
+  }
+ ],
+ "overall": {
+  "hit@1": 0.828125,
+  "hit@3": 0.90625,
+  "hit@5": 0.9375,
+  "hit@10": 0.953125,
+  "mrr@10": 0.8764508928571428,
+  "n": 64
+ }
+}

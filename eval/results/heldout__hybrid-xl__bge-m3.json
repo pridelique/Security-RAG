@@ -1,0 +1,180 @@
+{
+ "mode": "hybrid-xl",
+ "model": "D:/models/bge-m3",
+ "ms_per_query": 264.0,
+ "per_question": [
+  {
+   "id": "h01",
+   "lang": "th",
+   "type": "cross",
+   "rank": 3,
+   "top": [
+    "notes:notes/07-file-upload.md#5",
+    "notes:notes/07-file-upload.md#2",
+    "owasp:File_Upload_Cheat_Sheet.md#6"
+   ]
+  },
+  {
+   "id": "h02",
+   "lang": "th",
+   "type": "cross",
+   "rank": 7,
+   "top": [
+    "owasp:Logging_Vocabulary_Cheat_Sheet.md#9",
+    "owasp:Bot_Management_and_Anti-Automation_Cheat_Sheet.md#4",
+    "notes:notes/03-authentication.md#1"
+   ]
+  },
+  {
+   "id": "h03",
+   "lang": "th",
+   "type": "cross",
+   "rank": 2,
+   "top": [
+    "owasp:AI_Agent_Security_Cheat_Sheet.md#7",
+    "owasp:LLM_Prompt_Injection_Prevention_Cheat_Sheet.md#0",
+    "owasp:LLM_Prompt_Injection_Prevention_Cheat_Sheet.md#23"
+   ]
+  },
+  {
+   "id": "h04",
+   "lang": "th",
+   "type": "cross",
+   "rank": 1,
+   "top": [
+    "owasp:JSON_Web_Token_Cheat_Sheet.md#0",
+    "owasp:JSON_Web_Token_Cheat_Sheet.md#25",
+    "owasp:JSON_Web_Token_Cheat_Sheet.md#11"
+   ]
+  },
+  {
+   "id": "h05",
+   "lang": "th",
+   "type": "cross",
+   "rank": 4,
+   "top": [
+    "owasp:REST_Security_Cheat_Sheet.md#18",
+    "owasp:Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.md#21",
+    "owasp:Symfony_Cheat_Sheet.md#13"
+   ]
+  },
+  {
+   "id": "h06",
+   "lang": "th",
+   "type": "cross",
+   "rank": 2,
+   "top": [
+    "notes:tools/gitleaks.md#0",
+    "assessment:minxag/report.md#14",
+    "notes:notes/02-xss.md#1"
+   ]
+  },
+  {
+   "id": "h07",
+   "lang": "th",
+   "type": "cross",
+   "rank": 1,
+   "top": [
+    "owasp:NPM_Security_Cheat_Sheet.md#25",
+    "cwe:CWE-1296",
+    "cwe:CWE-473"
+   ]
+  },
+  {
+   "id": "h08",
+   "lang": "th",
+   "type": "cross",
+   "rank": null,
+   "top": [
+    "owasp:Business_Logic_Security_Cheat_Sheet.md#4",
+    "ctf:1-cylab-academy/web/java-code-analysis.md#0",
+    "owasp:REST_Assessment_Cheat_Sheet.md#9"
+   ]
+  },
+  {
+   "id": "h09",
+   "lang": "th",
+   "type": "cross",
+   "rank": 7,
+   "top": [
+    "owasp:Authentication_Cheat_Sheet.md#16",
+    "cwe:CWE-550",
+    "cwe:CWE-209"
+   ]
+  },
+  {
+   "id": "h10",
+   "lang": "th",
+   "type": "cross",
+   "rank": 1,
+   "top": [
+    "owasp:Logging_Cheat_Sheet.md#22",
+    "owasp:Logging_Vocabulary_Cheat_Sheet.md#33",
+    "owasp:Logging_Cheat_Sheet.md#20"
+   ]
+  },
+  {
+   "id": "h11",
+   "lang": "th",
+   "type": "cross",
+   "rank": null,
+   "top": [
+    "owasp:Nodejs_Security_Cheat_Sheet.md#10",
+    "owasp:Insecure_Direct_Object_Reference_Prevention_Cheat_Sheet.md#1",
+    "notes:notes/04-access-control.md#2"
+   ]
+  },
+  {
+   "id": "h12",
+   "lang": "th",
+   "type": "cross",
+   "rank": 3,
+   "top": [
+    "owasp:Third_Party_Javascript_Management_Cheat_Sheet.md#18",
+    "owasp:HTML5_Security_Cheat_Sheet.md#11",
+    "owasp:Clickjacking_Defense_Cheat_Sheet.md#16"
+   ]
+  },
+  {
+   "id": "h13",
+   "lang": "th",
+   "type": "cross",
+   "rank": 2,
+   "top": [
+    "owasp:User_Privacy_Protection_Cheat_Sheet.md#2",
+    "owasp:HTTP_Strict_Transport_Security_Cheat_Sheet.md#3",
+    "owasp:HTTP_Headers_Cheat_Sheet.md#8"
+   ]
+  },
+  {
+   "id": "h14",
+   "lang": "th",
+   "type": "cross",
+   "rank": 1,
+   "top": [
+    "owasp:Subdomain_Takeover_Prevention_Cheat_Sheet.md#0",
+    "notes:notes/05-csrf.md#3",
+    "owasp:Subdomain_Takeover_Prevention_Cheat_Sheet.md#6"
+   ]
+  },
+  {
+   "id": "h16",
+   "lang": "th",
+   "type": "cross",
+   "rank": 3,
+   "top": [
+    "owasp:Symfony_Cheat_Sheet.md#19",
+    "owasp:REST_Security_Cheat_Sheet.md#6",
+    "owasp:Key_Management_Cheat_Sheet.md#13"
+   ]
+  }
+ ],
+ "overall": {
+  "hit@1": 0.26666666666666666,
+  "hit@3": 0.6666666666666666,
+  "hit@5": 0.7333333333333333,
+  "hit@10": 0.8666666666666667,
+  "mrr@10": 0.46904761904761905,
+  "n": 15
+ }
+}

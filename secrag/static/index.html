@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-rag · security knowledge search</title>
+<style>
+  :root { --bg:#0f1115; --panel:#171a21; --line:#272b35; --text:#e6e8ee; --dim:#8b93a7; --accent:#7aa2f7; --hi:#f7768e; --med:#e0af68; --low:#9ece6a; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:15px/1.55 system-ui, "Segoe UI", "Noto Sans Thai", sans-serif; }
+  main { max-width:860px; margin:0 auto; padding:40px 20px 80px; }
+  h1 { font-size:22px; margin:0 0 6px; letter-spacing:.3px; }
+  .sub { color:var(--text); margin:0 0 10px; font-size:15px; max-width:680px; }
+  .stats { display:flex; gap:6px 16px; flex-wrap:wrap; color:var(--dim); font-size:13px; margin:0 0 24px; }
+  .stats b { color:var(--text); font-weight:600; }
+  form { display:flex; gap:8px; flex-wrap:wrap; }
+  input[type=text] { flex:1 1 380px; padding:11px 14px; border-radius:8px; border:1px solid var(--line); background:var(--panel); color:var(--text); font:inherit; }
+  input[type=text]:focus { outline:none; border-color:var(--accent); }
+  select, button { padding:10px 16px; border-radius:8px; border:1px solid var(--line); background:var(--panel); color:var(--text); font:inherit; cursor:pointer; }
+  button.primary { background:var(--accent); color:#0f1115; border-color:var(--accent); font-weight:600; }
+  button:disabled { opacity:.45; cursor:not-allowed; }
+  .examples { margin:12px 0 0; display:flex; gap:6px; flex-wrap:wrap; align-items:center; }
+  .examples span { color:var(--dim); font-size:13px; margin-right:2px; }
+  .examples button { font-size:13px; padding:4px 10px; color:var(--dim); }
+  .examples button:hover { color:var(--text); border-color:var(--dim); }
+  details { margin:14px 0 0; color:var(--dim); font-size:13px; }
+  details summary { cursor:pointer; width:max-content; }
+  details label { display:flex; gap:10px; align-items:center; margin-top:8px; flex-wrap:wrap; }
+  details select { font-size:13px; padding:5px 8px; }
+  .status { color:var(--dim); font-size:13px; margin:20px 0 10px; min-height:1.4em; display:flex; align-items:center; gap:10px; }
+  .spinner { width:14px; height:14px; border:2px solid var(--line); border-top-color:var(--accent); border-radius:50%; animation:spin .8s linear infinite; flex:none; }
+  @keyframes spin { to { transform:rotate(360deg); } }
+  .answer { background:var(--panel); border:1px solid var(--line); border-left:3px solid var(--accent); border-radius:8px; padding:16px 18px; margin:0 0 20px; white-space:pre-wrap; }
+  .answer.loading { color:var(--dim); white-space:normal; }
+  .answer.loading .bar { height:10px; border-radius:4px; background:linear-gradient(90deg, var(--line), #20242d, var(--line)); background-size:200% 100%; animation:shine 1.4s linear infinite; margin:10px 0; }
+  @keyframes shine { to { background-position:-200% 0; } }
+  .answer a { color:var(--accent); text-decoration:none; font-weight:600; }
+  .answer code, .snippet code { font-family:ui-monospace, Consolas, monospace; font-size:13px; background:#0f1115; padding:1px 5px; border-radius:4px; }
+  .warn { color:var(--med); font-size:13px; margin-top:8px; }
+  .hit { border:1px solid var(--line); border-radius:8px; padding:12px 14px; margin:0 0 10px; background:var(--panel); }
+  .hit.cited { border-color:var(--accent); }
+  .hit:target { box-shadow:0 0 0 2px var(--accent); }
+  .head { display:flex; gap:8px; align-items:baseline; flex-wrap:wrap; }
+  .num { color:var(--accent); font-weight:700; }
+  .label { font-weight:600; }
+  .tag { font-size:12px; padding:1px 8px; border-radius:999px; border:1px solid var(--line); color:var(--dim); white-space:nowrap; }
+  /* source badges are filled tints; severity / status tags stay outlined */
+  .src { border-color:transparent; font-weight:600; }
+  .src-notes      { color:#2ac3de; background:rgba(42,195,222,.14); }
+  .src-assessment { color:#ff9e64; background:rgba(255,158,100,.14); }
+  .src-ctf        { color:#bb9af7; background:rgba(187,154,247,.16); }
+  .src-owasp      { color:#7aa2f7; background:rgba(122,162,247,.14); }
+  .src-cwe        { color:#c0caf5; background:rgba(192,202,245,.10); }
+  .based { display:flex; gap:6px; flex-wrap:wrap; align-items:center; margin-top:14px; padding-top:10px; border-top:1px solid var(--line); white-space:normal; color:var(--dim); font-size:13px; }
+  .sev-high, .sev-critical { color:var(--hi); border-color:var(--hi); }
+  .sev-medium, .sev-low-medium { color:var(--med); border-color:var(--med); }
+  .sev-low, .sev-info, .sev-low-info { color:var(--low); border-color:var(--low); }
+  .file { color:var(--dim); font-size:12px; font-family:ui-monospace, Consolas, monospace; margin:2px 0 6px; }
+  .snippet { color:#c3c8d4; font-size:14px; white-space:pre-wrap; max-height:7.5em; overflow:hidden; }
+  footer { margin-top:40px; color:var(--dim); font-size:12px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>sec-rag</h1>
+  <p class="sub">Ask a web security question in Thai or English. Answers cite my own notes, CTF writeups and
+    assessment reports, plus the OWASP Cheat Sheet Series and MITRE CWE.</p>
+  <div class="stats" id="stats"></div>
+  <form id="f">
+    <input id="q" type="text" placeholder="e.g. how do I prevent CSRF? / กัน csrf ยังไง" autocomplete="off" maxlength="500" required>
+    <button type="submit" id="searchBtn">Search</button>
+    <button type="button" id="askBtn" class="primary">Ask</button>
+  </form>
+  <div class="examples" id="examples"><span>Try:</span></div>
+  <details>
+    <summary>Advanced</summary>
+    <label>Retrieval mode <select id="mode"></select>
+      <span id="modeNote"></span></label>
+  </details>
+  <div class="status" id="status"></div>
+  <div id="answer"></div>
+  <div id="hits"></div>
+  <footer>Search returns passages only. Ask sends the question and the top passages to an LLM, which must cite them.
+    OWASP content: CC BY-SA 4.0. CWE: © MITRE, CWE Terms of Use.</footer>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>

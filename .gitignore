@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.venv/
+.env
+data/
+deploy/
+sources.local.toml
+eval/private/

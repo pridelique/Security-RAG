@@ -1,0 +1,57 @@
+# Where the corpus comes from. Each [[source]] is one repo (or folder).
+#
+# strategy:
+#   whole      -> one file = one chunk (short, templated docs such as CTF writeups)
+#   sections   -> split on markdown headings, merge tiny sections, split huge ones
+#   assessment -> like "sections", plus finding metadata (severity, status, app)
+
+[[source]]
+name = "notes"
+root = "C:/dev/Security-Notes"
+include = ["notes/**/*.md", "tools/**/*.md"]
+strategy = "sections"
+split_level = 3
+min_chars = 250
+max_chars = 1800
+
+[[source]]
+name = "assessment"
+root = "C:/dev/Security Assessment/Security-Assessments"
+include = ["METHODOLOGY.md", "*/report.md", "*/audit-findings.md"]
+strategy = "assessment"
+split_level = 3
+min_chars = 250
+max_chars = 4000   # keep one finding in one chunk where possible
+
+[[source]]
+name = "ctf"
+root = "C:/dev/CTF-writeups/CTF-writeups"
+include = ["**/*.md"]
+exclude = ["README.md"]
+strategy = "whole"
+max_chars = 4000
+
+# ---- open corpus (download with: python -m secrag.fetch) -------------------
+
+[[source]]
+name = "owasp"        # OWASP Cheat Sheet Series, CC BY-SA 4.0
+root = "data/raw/owasp"
+include = ["*.md"]
+strategy = "sections"
+doc_type = "cheatsheet"
+split_level = 3
+min_chars = 300
+max_chars = 2000
+
+[[source]]
+name = "cwe"          # MITRE CWE catalog, CWE Terms of Use
+root = "data/raw/cwe"
+include = ["cwec.xml"]
+strategy = "cwe"
+max_chars = 3000
+
+# ---- private documents ------------------------------------------------------
+# Client work without consent to publish is listed as "source:file-glob" patterns under
+# [private] exclude in sources.local.toml, which is not committed, so this repo does not
+# even name it. Those chunks are left out of the deploy bundle, and the eval runs without
+# them by default, so every number in the README can be reproduced from the public corpus.

@@ -1,0 +1,15 @@
+{"id": "h01", "lang": "th", "type": "cross", "q": "ไฟล์ที่อัปโหลดเช็กแค่ Content-Type พอไหม", "gold": [{"file": "File_Upload_Cheat_Sheet.md"}]}
+{"id": "h02", "lang": "th", "type": "cross", "q": "ล็อกอินผิดซ้ำ ๆ ได้ไม่จำกัดจำนวน", "gold": [{"file": "Credential_Stuffing_Prevention_Cheat_Sheet.md"},{"file": "Authentication_Cheat_Sheet.md", "contains": "lockout"}]}
+{"id": "h03", "lang": "th", "type": "cross", "q": "ป้องกัน prompt injection ในแชตบอตยังไง", "gold": [{"file": "LLM_Prompt_Injection_Prevention_Cheat_Sheet.md"},{"file": "minxag/audit-findings.md", "contains": "prompt injection"}]}
+{"id": "h04", "lang": "th", "type": "cross", "q": "เก็บ JWT ไว้ที่ไหนในเบราว์เซอร์ถึงปลอดภัย", "gold": [{"file": "JSON_Web_Token_Cheat_Sheet.md"},{"file": "HTML5_Security_Cheat_Sheet.md", "contains": "local storage"}]}
+{"id": "h05", "lang": "th", "type": "cross", "q": "ตั้ง CORS ให้ทุกโดเมนเรียก API ได้อันตรายยังไง", "gold": [{"file": "CORS_Security_Cheat_Sheet.md"},{"file": "minxag/audit-findings.md", "contains": "cors"}]}
+{"id": "h06", "lang": "th", "type": "cross", "q": "สคริปต์สำหรับนักพัฒนาหลุดไปอยู่ในเว็บจริง", "gold": [{"file": "minxag/audit-findings.md", "contains": "dev script"},{"file": "minxag/report.md", "contains": "dev script"}]}
+{"id": "h07", "lang": "th", "type": "cross", "q": "อัปเดต library ที่มีช่องโหว่แล้วแต่แก้ได้ไม่หมด", "gold": [{"file": "NPM_Security_Cheat_Sheet.md"}]}
+{"id": "h08", "lang": "th", "type": "cross", "q": "ส่ง field role มาใน body แล้วกลายเป็น admin", "gold": [{"file": "Mass_Assignment_Cheat_Sheet.md"},{"file": "cwec.xml", "contains": "cwe-915"}]}
+{"id": "h09", "lang": "th", "type": "cross", "q": "ข้อความ error ควรแสดงอะไรให้ผู้ใช้เห็นบ้าง", "gold": [{"file": "Error_Handling_Cheat_Sheet.md"},{"file": "minxag/audit-findings.md", "contains": "env var"}]}
+{"id": "h10", "lang": "th", "type": "cross", "q": "ควรเก็บ log อะไรบ้างเพื่อตรวจจับการโจมตี", "gold": [{"file": "Logging_Cheat_Sheet.md"},{"file": "Logging_Vocabulary_Cheat_Sheet.md"}]}
+{"id": "h11", "lang": "th", "type": "cross", "q": "แปลงข้อมูลที่ผู้ใช้ส่งมากลับเป็น object อันตรายยังไง", "gold": [{"file": "Deserialization_Cheat_Sheet.md"},{"file": "cwec.xml", "contains": "cwe-502"}]}
+{"id": "h12", "lang": "th", "type": "cross", "q": "เว็บถูกฝังใน iframe แล้วหลอกให้กดปุ่ม", "gold": [{"file": "Clickjacking_Defense_Cheat_Sheet.md"},{"file": "cwec.xml", "contains": "cwe-1021"}]}
+{"id": "h13", "lang": "th", "type": "cross", "q": "ตั้งค่า HSTS ยังไงให้บังคับใช้ HTTPS", "gold": [{"file": "HTTP_Strict_Transport_Security_Cheat_Sheet.md"},{"file": "HTTP_Headers_Cheat_Sheet.md", "contains": "strict-transport-security"}]}
+{"id": "h14", "lang": "th", "type": "cross", "q": "ซับโดเมนชี้ไปยังบริการที่เลิกใช้แล้ว ถูกยึดได้ไหม", "gold": [{"file": "Subdomain_Takeover_Prevention_Cheat_Sheet.md"}]}
+{"id": "h16", "lang": "th", "type": "cross", "q": "เก็บ API key ของบริการภายนอกไว้ที่ไหนดี", "gold": [{"file": "Secrets_Management_Cheat_Sheet.md"},{"file": "Key_Management_Cheat_Sheet.md"}]}

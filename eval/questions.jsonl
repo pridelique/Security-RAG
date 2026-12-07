@@ -1,0 +1,64 @@
+{"id": "n01", "lang": "th", "type": "concept", "q": "SameSite แบบ Lax แนบ cookie ตอนไหนบ้าง", "gold": [{"file": "notes/05-csrf.md", "contains": "lax"},{"file": "Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.md", "contains": "lax"}]}
+{"id": "n02", "lang": "th", "type": "how", "q": "CSRF token ต้อง validate ยังไงให้ปลอดภัย", "gold": [{"file": "notes/05-csrf.md", "contains": "validating"},{"file": "Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.md", "contains": "token"}]}
+{"id": "n03", "lang": "th", "type": "concept", "q": "XSS กับ CSRF ต่างกันยังไง", "gold": [{"file": "notes/05-csrf.md", "contains": "xss vs csrf"}]}
+{"id": "n04", "lang": "th", "type": "how", "q": "bypass 2FA ทำได้ยังไง", "gold": [{"file": "notes/03-authentication.md", "contains": "bypassing 2fa"},{"file": "Multifactor_Authentication_Cheat_Sheet.md"}]}
+{"id": "n05", "lang": "th", "type": "concept", "q": "reset password ผ่าน URL ที่มี user=X มีปัญหาอะไร", "gold": [{"file": "notes/03-authentication.md", "contains": "resetting user passwords"},{"file": "Forgot_Password_Cheat_Sheet.md"}]}
+{"id": "n06", "lang": "th", "type": "concept", "q": "IDOR คืออะไร", "gold": [{"file": "notes/04-access-control.md", "contains": "idor"},{"file": "METHODOLOGY.md", "contains": "idor"},{"file": "Insecure_Direct_Object_Reference_Prevention_Cheat_Sheet.md"}]}
+{"id": "n07", "lang": "th", "type": "how", "q": "เช็ก magic bytes ของไฟล์ที่อัปโหลดยังไง", "gold": [{"file": "notes/07-file-upload.md", "contains": "magic bytes"},{"file": "File_Upload_Cheat_Sheet.md", "contains": "signature"}]}
+{"id": "n08", "lang": "th", "type": "concept", "q": "race condition ตอนอัปโหลดไฟล์เกิดขึ้นได้ยังไง", "gold": [{"file": "notes/07-file-upload.md", "contains": "race condition"}]}
+{"id": "n09", "lang": "th", "type": "how", "q": "ใช้ null byte bypass path traversal ยังไง", "gold": [{"file": "notes/06-path-traversal.md", "contains": "null byte"}]}
+{"id": "n10", "lang": "th", "type": "how", "q": "หาจำนวน column ใน UNION SQL injection ยังไง", "gold": [{"file": "notes/01-sql-injection.md", "contains": "number of column"}]}
+{"id": "n11", "lang": "th", "type": "concept", "q": "blind SQL injection แบบ time-based ทำงานยังไง", "gold": [{"file": "notes/01-sql-injection.md", "contains": "time-based"}]}
+{"id": "n12", "lang": "th", "type": "how", "q": "bypass SSRF blacklist ด้วยการเขียน IP แบบอื่น", "gold": [{"file": "notes/08-ssrf.md", "contains": "127.1"},{"file": "Server_Side_Request_Forgery_Prevention_Cheat_Sheet.md"}]}
+{"id": "n13", "lang": "en", "type": "concept", "q": "SSRF through the Referer header in analytics software", "gold": [{"file": "notes/08-ssrf.md", "contains": "referer"}]}
+{"id": "n14", "lang": "th", "type": "how", "q": "สแกนหา secret ที่หลุดใน git history ใช้ tool อะไร", "gold": [{"file": "tools/gitleaks.md"},{"file": "Secrets_Management_Cheat_Sheet.md"}]}
+{"id": "n15", "lang": "th", "type": "concept", "q": "anon key ของ Supabase หลุดอันตรายมั้ย", "gold": [{"file": "tools/gitleaks.md", "contains": "anon key"}]}
+{"id": "n16", "lang": "th", "type": "how", "q": "ดู metadata ของรูปภาพใช้คำสั่งอะไร", "gold": [{"file": "tools/exiftool.md"},{"file": "forensics/information.md"}]}
+{"id": "n17", "lang": "th", "type": "how", "q": "ดูยังไงว่า string เป็น base64 หรือ ROT13", "gold": [{"file": "tools/cyberchef.md", "contains": "recognise"}]}
+{"id": "n18", "lang": "th", "type": "how", "q": "Burp ส่ง request ไป Repeater ใช้ shortcut อะไร", "gold": [{"file": "tools/burp-suite.md", "contains": "ctrl + r"}]}
+{"id": "n19", "lang": "th", "type": "how", "q": "DOM XSS ที่ใส่ input ลง innerHTML exploit ยังไง", "gold": [{"file": "notes/02-xss.md", "contains": "innerhtml"},{"file": "DOM_based_XSS_Prevention_Cheat_Sheet.md", "contains": "innerhtml"}]}
+{"id": "n20", "lang": "th", "type": "concept", "q": "Content Security Policy ช่วยกัน XSS ได้ยังไง", "gold": [{"file": "notes/02-xss.md", "contains": "content security policy"},{"file": "Content_Security_Policy_Cheat_Sheet.md"}]}
+{"id": "a01", "lang": "th", "type": "cross", "q": "ราคาสินค้าถูกแก้จากฝั่ง client", "gold": [{"file": "METHODOLOGY.md", "contains": "price / amount tampering"}]}
+{"id": "a03", "lang": "th", "type": "cross", "q": "AI assistant ลบ to-do เองเพราะคำสั่งที่ซ่อนอยู่ใน note", "gold": [{"file": "minxag/audit-findings.md", "contains": "prompt injection"},{"file": "minxag/report.md", "contains": "prompt injection"}]}
+{"id": "a04", "lang": "en", "type": "personal", "q": "how was indirect prompt injection fixed in minxag", "gold": [{"file": "minxag/audit-findings.md", "contains": "prompt injection"},{"file": "minxag/report.md", "contains": "prompt injection"}]}
+{"id": "a05", "lang": "th", "type": "cross", "q": "ควรให้ผู้ใช้ยืนยันก่อนที่ AI จะลบข้อมูลไหม", "gold": [{"file": "minxag/audit-findings.md", "contains": "no confirmation"},{"file": "minxag/report.md", "contains": "no confirmation"},{"file": "METHODOLOGY.md", "contains": "actions the ai can take"}]}
+{"id": "a06", "lang": "en", "type": "personal", "q": "login endpoint has no rate limiting", "gold": [{"file": "METHODOLOGY.md", "contains": "rate limiting / brute-force"}]}
+{"id": "a07", "lang": "th", "type": "cross", "q": "กฎรหัสผ่านถูกเช็กแค่ฝั่ง browser", "gold": [{"file": "METHODOLOGY.md", "contains": "server-side rules"}]}
+{"id": "a08", "lang": "en", "type": "personal", "q": "file upload where the Content-Type header can be faked", "gold": [{"file": "notes/07-file-upload.md", "contains": "content-type"}]}
+{"id": "a09", "lang": "th", "type": "cross", "q": "endpoint เก่าที่ไม่ได้ใช้แล้วแต่ไม่มีการเช็กสิทธิ์", "gold": [{"file": "METHODOLOGY.md", "contains": "forgotten / unused endpoints"}]}
+{"id": "a10", "lang": "en", "type": "personal", "q": "CORS wildcard on the Supabase Edge Function", "gold": [{"file": "minxag/audit-findings.md", "contains": "any origin"},{"file": "minxag/report.md", "contains": "any origin"}]}
+{"id": "a11", "lang": "th", "type": "cross", "q": "error message เผยชื่อ environment variable", "gold": [{"file": "minxag/audit-findings.md", "contains": "env var names"},{"file": "minxag/report.md", "contains": "environment variable names"}]}
+{"id": "a12", "lang": "en", "type": "personal", "q": "which HTTP security headers were missing and how were they added", "gold": [{"file": "minxag/audit-findings.md", "contains": "missing security headers"},{"file": "minxag/report.md", "contains": "missing http security headers"}]}
+{"id": "a13", "lang": "th", "type": "cross", "q": "Row Level Security เปิดครบทุกตารางหรือเปล่า", "gold": [{"file": "minxag/audit-findings.md", "contains": "row level security"},{"file": "minxag/report.md", "contains": "row level security"}]}
+{"id": "a15", "lang": "th", "type": "cross", "q": "เริ่ม audit จากการหา attack surface ยังไง", "gold": [{"file": "METHODOLOGY.md", "contains": "recon"},{"file": "minxag/audit-findings.md", "contains": "how i approached this"},{"file": "Attack_Surface_Analysis_Cheat_Sheet.md"}]}
+{"id": "a16", "lang": "en", "type": "personal", "q": "how should a web app protect the LLM model API key", "gold": [{"file": "METHODOLOGY.md", "contains": "model api key"},{"file": "minxag/audit-findings.md", "contains": "ai key"}]}
+{"id": "a17", "lang": "th", "type": "cross", "q": "npm audit เจอ dependency มีช่องโหว่ แก้ได้กี่ตัว", "gold": [{"file": "minxag/audit-findings.md", "contains": "dependency advisories"},{"file": "minxag/report.md", "contains": "dependency advisories"}]}
+{"id": "a18", "lang": "en", "type": "personal", "q": "a development script that shipped to production", "gold": [{"file": "minxag/audit-findings.md", "contains": "dev script"},{"file": "minxag/report.md", "contains": "development script"}]}
+{"id": "a19", "lang": "th", "type": "cross", "q": "จดหมายที่ปิดผนึกถูกซ่อนแค่ฝั่ง client", "gold": [{"file": "minxag/audit-findings.md", "contains": "sealed"},{"file": "minxag/report.md", "contains": "sealed"}]}
+{"id": "a20", "lang": "th", "type": "cross", "q": "ตรวจไฟล์ backup ที่ import เข้ามาแค่ไหน", "gold": [{"file": "minxag/audit-findings.md", "contains": "backup import"},{"file": "minxag/report.md", "contains": "backup import"}]}
+{"id": "c01", "lang": "th", "type": "personal", "q": "ใช้ HTTP method HEAD หา flag ยังไง", "gold": [{"file": "web/get-ahead.md"}]}
+{"id": "c02", "lang": "en", "type": "personal", "q": "flag split into three parts across the HTML, CSS and JavaScript", "gold": [{"file": "web/insp3ct0r.md"}]}
+{"id": "c03", "lang": "th", "type": "cross", "q": "login ที่เช็ก username password ใน JavaScript ฝั่ง client", "gold": [{"file": "web/local-authority.md"}]}
+{"id": "c04", "lang": "en", "type": "personal", "q": "pages hidden in robots.txt", "gold": [{"file": "web/where-are-the-robots.md"}]}
+{"id": "c05", "lang": "th", "type": "cross", "q": "ถอดรหัสที่ตัวอักษรเลื่อนไป 13 ตัว", "gold": [{"file": "crypto/mod-26.md"},{"file": "tools/cyberchef.md", "contains": "rot13"}]}
+{"id": "c06", "lang": "th", "type": "cross", "q": "ตัวเลข 1 ถึง 26 แทนตัวอักษร A ถึง Z", "gold": [{"file": "crypto/the-numbers.md"}]}
+{"id": "c07", "lang": "en", "type": "personal", "q": "brute force every shift of a Caesar cipher", "gold": [{"file": "crypto/caesar.md"},{"file": "tools/cyberchef.md", "contains": "caesar"}]}
+{"id": "c08", "lang": "th", "type": "cross", "q": "ไล่เปลี่ยนเลขใน cookie ด้วย Burp Intruder จนเจอ flag", "gold": [{"file": "web/cookies.md"}]}
+{"id": "c09", "lang": "en", "type": "personal", "q": "find a flag hidden in image metadata", "gold": [{"file": "forensics/information.md"},{"file": "tools/exiftool.md"}]}
+{"id": "c10", "lang": "th", "type": "cross", "q": "อ่านไฟล์ใน terminal ด้วยคำสั่ง cat", "gold": [{"file": "general/obedient-cat.md"}]}
+{"id": "i01", "lang": "en", "type": "id", "q": "CWE-918", "gold": [{"file": "cwec.xml", "contains": "cwe-918: "}]}
+{"id": "i02", "lang": "en", "type": "id", "q": "mitigations for CWE-79", "gold": [{"file": "cwec.xml", "contains": "cwe-79: "}]}
+{"id": "i03", "lang": "en", "type": "id", "q": "CWE-352", "gold": [{"file": "cwec.xml", "contains": "cwe-352: "}]}
+{"id": "i04", "lang": "en", "type": "id", "q": "CWE-1004", "gold": [{"file": "cwec.xml", "contains": "cwe-1004: "}]}
+{"id": "i05", "lang": "th", "type": "id", "q": "CWE-22 คืออะไร", "gold": [{"file": "cwec.xml", "contains": "cwe-22: "}]}
+{"id": "i06", "lang": "en", "type": "id", "q": "which weakness is CVE-2021-44228", "gold": [{"file": "cwec.xml", "contains": "cve-2021-44228"}]}
+{"id": "i09", "lang": "en", "type": "id", "q": "CWE-89 SQL injection", "gold": [{"file": "cwec.xml", "contains": "cwe-89: "}]}
+{"id": "i10", "lang": "th", "type": "id", "q": "CWE-434 อัปโหลดไฟล์อันตราย", "gold": [{"file": "cwec.xml", "contains": "cwe-434: "}]}
+{"id": "o01", "lang": "en", "type": "concept", "q": "how to store passwords securely with argon2 or bcrypt", "gold": [{"file": "Password_Storage_Cheat_Sheet.md"}]}
+{"id": "o02", "lang": "th", "type": "cross", "q": "เก็บรหัสผ่านใน database ควร hash แบบไหน", "gold": [{"file": "Password_Storage_Cheat_Sheet.md"},{"file": "METHODOLOGY.md", "contains": "password storage"}]}
+{"id": "o03", "lang": "en", "type": "concept", "q": "JWT signature none algorithm attack", "gold": [{"file": "JSON_Web_Token_Cheat_Sheet.md"}]}
+{"id": "o04", "lang": "th", "type": "cross", "q": "ป้องกัน XXE ใน XML parser ยังไง", "gold": [{"file": "XML_External_Entity_Prevention_Cheat_Sheet.md"},{"file": "notes/07-file-upload.md", "contains": "xxe"}]}
+{"id": "o05", "lang": "th", "type": "cross", "q": "ตั้ง HTTP header อะไรบ้างเพื่อความปลอดภัย", "gold": [{"file": "HTTP_Headers_Cheat_Sheet.md"},{"file": "METHODOLOGY.md", "contains": "http security headers"}]}
+{"id": "o06", "lang": "en", "type": "concept", "q": "server-side template injection prevention", "gold": [{"file": "Server_Side_Template_Injection_Prevention_Cheat_Sheet.md"}]}
+{"id": "o07", "lang": "th", "type": "cross", "q": "จัดการ session ให้ปลอดภัยต้องทำอะไรบ้าง", "gold": [{"file": "Session_Management_Cheat_Sheet.md"},{"file": "METHODOLOGY.md", "contains": "session integrity"}]}
+{"id": "o08", "lang": "en", "type": "concept", "q": "securing AI agents that can call tools", "gold": [{"file": "AI_Agent_Security_Cheat_Sheet.md"},{"file": "METHODOLOGY.md", "contains": "actions the ai can take"}]}
