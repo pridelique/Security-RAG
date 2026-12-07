@@ -73,8 +73,10 @@ def build(out: Path, model: str) -> None:
     for name in ("Dockerfile", "README.md", "requirements.txt"):     # Hugging Face Space files
         (out / name).unlink(missing_ok=True)
     static = out / "secrag" / "static"
-    for name in ("index.html", "app.js"):                           # served by Vercel's CDN
-        shutil.move(str(static / name), str(out / name))
+    public = out / "public"             # the only folder Vercel serves as files; data/ and secrag/ stay private
+    public.mkdir()
+    for name in ("index.html", "app.js"):
+        shutil.move(str(static / name), str(public / name))
     static.rmdir()
 
     (out / "api").mkdir()
@@ -83,6 +85,7 @@ def build(out: Path, model: str) -> None:
     (out / "requirements.txt").write_text("numpy\n", encoding="utf-8")
     (out / "vercel.json").write_text(json.dumps({
         "framework": None,      # "Other": static files + api/*.py functions, not one Python app
+        "outputDirectory": "public",
         "functions": {"api/*.py": {"maxDuration": 60, "includeFiles": "{data,secrag}/**"}},
         "headers": [{"source": "/(.*)", "headers": SECURITY_HEADERS}],
     }, indent=2), encoding="utf-8")

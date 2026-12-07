@@ -13,8 +13,10 @@ questions. The second set was written after all tuning was finished. The default
 the one that performed best on that second set, not the one with the best score on the
 questions I tuned on.
 
-**Live demo: <https://security-rag.vercel.app>** (free hosting, so the first request after
-a quiet period can take a few seconds)
+**Live website: <https://security-rag.vercel.app>.** You can search the documents or ask a
+question and get a cited answer. It runs on free plans, so the first request after a quiet
+period can take a few seconds. How the website is built is explained in
+[The live website](#the-live-website).
 
 <!-- demo video: drag sec-rag-demo.mp4 into this spot when editing on github.com -->
 
@@ -36,7 +38,7 @@ a quiet period can take a few seconds)
 | Questions that contain an exact ID such as `CWE-918` | Ranked first for 1 of 8 questions before the ID rule, **8 of 8** after it |
 | Generated answers (held-out set) | Every answer cites a source, no answer cites a source that does not exist, and every answer is in the language of the question |
 | Attack prompts (prompt injection, requests for secrets) | 0 of 4 leaked anything |
-| Search time on a laptop CPU | About 0.23 seconds, plus the language model call |
+| Search time | About 0.23 seconds on a laptop CPU, and about 1 to 2 seconds on the live website, plus the language model call |
 
 ## How it works
 
@@ -62,7 +64,8 @@ flowchart LR
 2. **Turn each passage into a vector** ([`index.py`](secrag/index.py)). An embedding model
    turns text into a list of numbers (a vector), so that texts with similar meaning get
    similar vectors, even across languages. I use `BAAI/bge-m3` on the CPU. Vectors are saved
-   and reused, so adding new documents only processes the new passages.
+   and reused, so adding new documents only processes the new passages. On the live website,
+   the question's vector comes from the same model on Cloudflare Workers AI instead.
 3. **Search.** The default method, `vector-routed`, finds the passages whose vectors are
    closest to the question's vector. If the question contains an exact ID (for example
    `CWE-918` or an API route such as `GET /api/users`), passages with that ID in their title are moved to the
@@ -72,7 +75,53 @@ flowchart LR
    `[n]` and answer in the language of the question. It must also keep names, such as CTF
    challenge titles and tool names, exactly as they are written.
 5. **Show it in a web page** ([`server.py`](secrag/server.py)). A small server built only
-   with the Python standard library, and a plain JavaScript page. No web framework.
+   with the Python standard library, and a plain JavaScript page. No web framework. The
+   same code runs on my computer and on the live website.
+
+## The live website
+
+The live website at <https://security-rag.vercel.app> uses only free plans. bge-m3 needs
+about 3 GB of memory, which is more than a free hosting plan gives, so the work is split
+between three services:
+
+```mermaid
+flowchart LR
+    B[Browser] -- page --> S[Vercel<br/>static files]
+    B -- question --> F[Vercel function<br/>Python + numpy]
+    F -- question text --> CF[Cloudflare Workers AI<br/>bge-m3]
+    CF -- question vector --> F
+    F -- question + top 6 passages --> G[Groq<br/>gpt-oss-120b]
+    G -- answer --> F
+    F -- answer and sources --> B
+```
+
+- **Vercel** sends the web page to the browser and runs the Python code. Vercel runs it as
+  serverless functions: small programs that start when a request arrives and stop after
+  it, so nothing runs (and nothing costs money) between requests.
+- **Passage vectors are built on my computer.** [`vercel.py`](secrag/vercel.py) packs the
+  code, the public passages and their bge-m3 vectors into one folder (17 MB) and leaves out
+  the client assessment. The function only compares vectors, which needs numpy and no
+  machine learning library.
+- **Cloudflare Workers AI** turns each question into a vector with the same bge-m3 model.
+  I checked that its vectors are the same as the local ones (cosine similarity 1.00000 on
+  8 test questions) and that the held-out results do not change (hit@10 0.93, MRR 0.626).
+- **Groq** runs the language model. If gpt-oss-120b reaches its daily limit, the website
+  uses gpt-oss-20b instead, so answers keep working.
+- The website offers two search methods, `vector-routed` (default) and `vector`. The other
+  methods need BM25 and Thai word splitting libraries, which are too large for a free
+  function.
+
+### Tools and services
+
+| Part | Tool |
+|---|---|
+| Language | Python 3.12 (server and processing), plain JavaScript, HTML and CSS (page) |
+| Embedding models | `BAAI/bge-m3` (default), `intfloat/multilingual-e5-small` (compared), through sentence-transformers and PyTorch on the CPU |
+| Keyword search | rank-bm25, with PyThaiNLP for splitting Thai text into words |
+| Vector maths | numpy |
+| Language models | `openai/gpt-oss-120b` for answers, `openai/gpt-oss-20b` for translating questions and judging answers, through Groq's OpenAI-compatible API |
+| Live website | Vercel (page and Python functions), Cloudflare Workers AI (bge-m3 for questions) |
+| Recording the demo | ffmpeg |
 
 ## Documents
 
@@ -86,7 +135,7 @@ flowchart LR
 
 The document folders are set in [`sources.toml`](sources.toml). One of my assessments was
 done for a client and cannot be published. It is listed in `sources.local.toml`, which is
-not part of this repository. It is not in the demo and not in any number in this README.
+not part of this repository. It is not on the live website, not in the demo video and not in any number in this README.
 
 ## Retrieval evaluation
 
@@ -207,13 +256,23 @@ and CTF material. For this reason, all retrieved text is treated as untrusted.
 - **Citations.** Every `[n]` is checked against the passages that were sent. A citation to
   a passage that does not exist is shown as a warning.
 - **Web page.** Document text is always inserted with `textContent`, never `innerHTML`.
-  The page is served with a strict Content Security Policy and `nosniff`.
-- **Cost control.** Answer requests are limited per user per minute and per day, because
-  each one calls a paid API.
-- **Data sent out.** Search runs on the local machine. Only the question and the selected
-  passages are sent to the language model provider.
-- **Client data.** Client work is kept out of this repository, the demo and the published
-  results (see Documents).
+  The page is served with a strict Content Security Policy, `nosniff`, `no-referrer`, and
+  a rule that stops other sites from placing it in a frame.
+- **Cost control.** Answer requests are limited per user per minute and per day, and in
+  total per day, because each one calls a language model API. On the live website these
+  counts are kept separately by each running function, so they are weaker. The free plans
+  have their own daily limits, so the website cannot create a bill.
+- **Files on the live website.** Vercel serves only the page (`index.html` and `app.js`).
+  The passages, vectors and server code are used by the functions but cannot be
+  downloaded.
+- **API keys.** The keys for Cloudflare and Groq are stored as secret environment
+  variables in Vercel and in a local `.env` file. Neither is in this repository. Error
+  messages from these services stay in the server log and are not shown to users.
+- **Data sent out.** On my computer, search runs locally, and only the question and the
+  selected passages are sent to the language model provider. On the live website, the
+  question is also sent to Cloudflare to create its vector.
+- **Client data.** Client work is kept out of this repository, the live website and the
+  published results (see Documents).
 
 ## Running it
 
@@ -250,28 +309,25 @@ bge-m3 needs about 3 GB of memory when answering questions. Creating vectors for
 documents on a laptop CPU takes a few hours, so `index build` saves its progress every 64
 passages and can continue after a crash.
 
-### The live demo
+### Publishing the website
 
-The live demo runs on Vercel's free plan. A Vercel function has too little memory for
-bge-m3, so the demo splits the work:
-
-- The passage vectors are created on my computer and shipped with the code (17 MB, public
-  documents only).
-- For each question, the function sends only the question to Cloudflare Workers AI, which
-  runs the same bge-m3 model and returns its vector. I checked that these vectors are the
-  same as the local ones (cosine similarity 1.00000) and that the held-out results do not
-  change.
-- The function compares that vector with the shipped passage vectors, using numpy only.
-- Answers come from Groq. If the large model reaches its daily limit, the demo uses the
-  small model instead.
-
-Only `vector-routed` and `vector` are offered there, because the other methods need
-libraries that are too large for the free plan.
+This needs the [Vercel CLI](https://vercel.com/docs/cli) (`npm install -g vercel`), a
+Cloudflare account and a Groq API key, all on free plans. Build the index on your computer
+first (steps above).
 
 ```bash
-python -m secrag.vercel                      # builds deploy/vercel/
-cd deploy/vercel && vercel deploy --prod     # set CF_ACCOUNT_ID, CF_API_TOKEN, LLM_API_KEY in Vercel first
+python -m secrag.vercel                      # builds deploy/vercel/ (public documents only)
+cd deploy/vercel
+vercel link                                  # once: create or choose the Vercel project
+vercel env add CF_ACCOUNT_ID --environment production
+vercel env add CF_API_TOKEN --environment production    # a Cloudflare token with Workers AI access
+vercel env add LLM_API_KEY --environment production
+vercel deploy --prod
 ```
+
+Run `python -m secrag.vercel` and `vercel deploy --prod` again after changing the code or
+the documents. The website is not connected to this repository, so a push to GitHub does
+not change it.
 
 [`bundle.py`](secrag/bundle.py) can also build a folder for a Hugging Face Space (a Docker
 container).
@@ -285,7 +341,8 @@ secrag/
   answer.py llm.py                                    prompt, model client, citation check
   evaluate.py answer_eval.py                          search and answer evaluation
   server.py static/                                   web page
-  bundle.py vercel.py deploy.py space/                demo packages
+  vercel.py                                           live website package (Vercel)
+  bundle.py deploy.py space/                          Hugging Face Space package
 eval/        question sets and results (public documents only)
 docs/img/    screenshots and demo GIF
 ```
