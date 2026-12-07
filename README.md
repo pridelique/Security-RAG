@@ -13,6 +13,9 @@ questions. The second set was written after all tuning was finished. The default
 the one that performed best on that second set, not the one with the best score on the
 questions I tuned on.
 
+**Live demo: <https://security-rag.vercel.app>** (free hosting, so the first request after
+a quiet period can take a few seconds)
+
 <!-- demo video: drag sec-rag-demo.mp4 into this spot when editing on github.com -->
 
 ![Demo: search, cited answers, identifier pinning and a refused prompt injection](docs/img/demo.gif)
@@ -247,9 +250,31 @@ bge-m3 needs about 3 GB of memory when answering questions. Creating vectors for
 documents on a laptop CPU takes a few hours, so `index build` saves its progress every 64
 passages and can continue after a crash.
 
-[`bundle.py`](secrag/bundle.py) builds a self-contained folder for a Hugging Face Space
-(a Docker container). It holds the code, the public passages and their vectors in a
-compact format (17 MB), so the server only needs to convert the question.
+### The live demo
+
+The live demo runs on Vercel's free plan. A Vercel function has too little memory for
+bge-m3, so the demo splits the work:
+
+- The passage vectors are created on my computer and shipped with the code (17 MB, public
+  documents only).
+- For each question, the function sends only the question to Cloudflare Workers AI, which
+  runs the same bge-m3 model and returns its vector. I checked that these vectors are the
+  same as the local ones (cosine similarity 1.00000) and that the held-out results do not
+  change.
+- The function compares that vector with the shipped passage vectors, using numpy only.
+- Answers come from Groq. If the large model reaches its daily limit, the demo uses the
+  small model instead.
+
+Only `vector-routed` and `vector` are offered there, because the other methods need
+libraries that are too large for the free plan.
+
+```bash
+python -m secrag.vercel                      # builds deploy/vercel/
+cd deploy/vercel && vercel deploy --prod     # set CF_ACCOUNT_ID, CF_API_TOKEN, LLM_API_KEY in Vercel first
+```
+
+[`bundle.py`](secrag/bundle.py) can also build a folder for a Hugging Face Space (a Docker
+container).
 
 ## Project layout
 
@@ -260,7 +285,7 @@ secrag/
   answer.py llm.py                                    prompt, model client, citation check
   evaluate.py answer_eval.py                          search and answer evaluation
   server.py static/                                   web page
-  bundle.py deploy.py space/                          demo package
+  bundle.py vercel.py deploy.py space/                demo packages
 eval/        question sets and results (public documents only)
 docs/img/    screenshots and demo GIF
 ```
@@ -270,4 +295,3 @@ docs/img/    screenshots and demo GIF
 - Add a reranker (a second model that reorders the top 20 results) and measure it on the
   same held-out set.
 - Write more held-out questions, ideally by another person.
-- Host a public demo that uses an embedding API, so the server does not need to run bge-m3.

@@ -70,6 +70,33 @@ def is_private(chunk: dict, patterns: list[str]) -> bool:
     return False
 
 
+class CloudflareEmbedder:
+    """bge-m3 through Cloudflare Workers AI, for hosts that cannot hold the 2 GB model (the
+    Vercel demo). Same model as the local one, so its query vectors are compared with the
+    passage vectors built locally. Needs CF_ACCOUNT_ID and CF_API_TOKEN."""
+
+    URL = "https://api.cloudflare.com/client/v4/accounts/{}/ai/run/@cf/baai/bge-m3"
+
+    def encode(self, texts: list[str], kind: str = "query", batch_size: int = 32) -> np.ndarray:
+        import urllib.error
+        import urllib.request
+        account, token = os.environ.get("CF_ACCOUNT_ID"), os.environ.get("CF_API_TOKEN")
+        if not account or not token:
+            raise RuntimeError("search is not configured: CF_ACCOUNT_ID / CF_API_TOKEN missing")
+        req = urllib.request.Request(
+            self.URL.format(account), data=json.dumps({"text": texts}).encode(),
+            headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json"})
+        try:
+            with urllib.request.urlopen(req, timeout=20) as r:
+                body = json.load(r)
+        except (urllib.error.URLError, TimeoutError) as e:
+            raise RuntimeError(f"embedding service unavailable ({e})") from None
+        if not body.get("success"):
+            raise RuntimeError(f"Cloudflare embedding failed: {body.get('errors')}")
+        v = np.array(body["result"]["data"], dtype=np.float32)
+        return v / np.linalg.norm(v, axis=1, keepdims=True)
+
+
 class Embedder:
     """sentence-transformers wrapper that applies the e5 'query: '/'passage: ' prefixes."""
 
@@ -164,7 +191,9 @@ class Searcher:
         return np.array([ratio(c["text"]) > 0.2 for c in self.chunks])
 
     @cached_property
-    def embedder(self) -> Embedder:
+    def embedder(self):
+        if os.environ.get("SECRAG_EMBED") == "cloudflare":
+            return CloudflareEmbedder()
         return Embedder(self.model_name)
 
     @cached_property

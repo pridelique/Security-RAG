@@ -100,7 +100,7 @@ async function search() {
   const t0 = performance.now();
   try {
     const r = await fetch("/api/search?" + new URLSearchParams({ q, mode: $("mode").value, k: 8 }));
-    const data = await r.json();
+    const data = await r.json().catch(() => ({ error: "The server took too long or failed. Please try again." }));
     if (!r.ok) return done(data.error);
     done(`${data.hits.length} passages · ${Math.round(performance.now() - t0)} ms`);
     renderHits(data.hits);
@@ -118,8 +118,8 @@ async function ask() {
   const t0 = performance.now();
   try {
     const r = await fetch("/api/answer", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ q }) });
-    const data = await r.json();
-    if (!r.ok) { $("answer").replaceChildren(); return done(data.error); }
+    const data = await r.json().catch(() => ({ error: "The server took too long or failed. Please try again." }));
+    if (!r.ok || data.error) { $("answer").replaceChildren(); return done(data.error); }
     done(`Answer in ${((performance.now() - t0) / 1000).toFixed(1)} s · cites ${data.cited.length} of ${data.sources.length} sources`);
     renderAnswer(data.answer, data.sources.length, data.invalid, data.sources, data.cited);
     renderHits(data.sources, data.cited);

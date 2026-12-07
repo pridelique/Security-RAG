@@ -29,6 +29,16 @@ STATIC = Path(__file__).resolve().parent / "static"
 MAX_Q = 500
 SEARCHER: Searcher | None = None
 EVAL: dict = {}
+# a slim host (Vercel: numpy only, no BM25 or Thai tokenizer) serves only the vector modes
+SERVED_MODES = [m for m in os.environ.get("SECRAG_MODES", ",".join(MODES)).split(",") if m in MODES]
+
+
+def init() -> None:
+    """Load the searcher once per process: at startup locally, at cold start when serverless."""
+    global SEARCHER, EVAL
+    if SEARCHER is None:
+        SEARCHER = Searcher()
+        EVAL = eval_summary(DEFAULT_MODE)
 
 # LLM-backed requests (answers, hybrid-llm search): per client per minute / per day, and in total per day
 LIMITS = {"client_minute": 5, "client_day": 40, "total_day": 300}
@@ -117,6 +127,7 @@ class Handler(BaseHTTPRequestHandler):
     def _json(self, obj: dict, code: int = 200) -> None:
         self._send(code, json.dumps(obj, ensure_ascii=False).encode(), "application/json; charset=utf-8")
 
+    # Routes are separate methods so a serverless host (vercel/api/*.py) can call one directly.
     def do_GET(self) -> None:
         url = urlparse(self.path)
         if url.path in ("/", "/index.html"):
@@ -124,31 +135,43 @@ class Handler(BaseHTTPRequestHandler):
         if url.path == "/app.js":
             return self._send(200, (STATIC / "app.js").read_bytes(), "text/javascript; charset=utf-8")
         if url.path == "/api/config":
-            counts: dict[str, int] = {}
-            for c in SEARCHER.chunks:
-                counts[c["source"]] = counts.get(c["source"], 0) + 1
-            return self._json({"modes": MODES, "default_mode": DEFAULT_MODE, "llm": llm.available(),
-                               "model": model_slug(SEARCHER.model_name), "chunks": len(SEARCHER.chunks),
-                               "sources": counts, "eval": EVAL})
+            return self.api_config()
         if url.path == "/api/search":
-            qs = parse_qs(url.query)
-            q = qs.get("q", [""])[0].strip()[:MAX_Q]
-            mode = qs.get("mode", [DEFAULT_MODE])[0]
-            if not q or mode not in MODES:
-                return self._json({"error": "bad query or mode"}, 400)
-            if mode == "hybrid-llm":
-                if not llm.available():
-                    return self._json({"error": "hybrid-llm needs LLM_API_KEY on the server"}, 503)
-                if (why := LIMITER.allow(self._client())):
-                    return self._json({"error": why}, 429)
-            k = min(max(int(qs.get("k", ["8"])[0] or 8), 1), 20)
-            hits = SEARCHER.search(q, mode, k)
-            return self._json({"q": q, "mode": mode, "hits": [hit_json(h, i) for i, h in enumerate(hits, 1)]})
+            return self.api_search(url.query)
         self._json({"error": "not found"}, 404)
 
     def do_POST(self) -> None:
         if urlparse(self.path).path != "/api/answer":
             return self._json({"error": "not found"}, 404)
+        self.api_answer()
+
+    def api_config(self) -> None:
+        counts: dict[str, int] = {}
+        for c in SEARCHER.chunks:
+            counts[c["source"]] = counts.get(c["source"], 0) + 1
+        self._json({"modes": SERVED_MODES, "default_mode": DEFAULT_MODE, "llm": llm.available(),
+                    "model": model_slug(SEARCHER.model_name), "chunks": len(SEARCHER.chunks),
+                    "sources": counts, "eval": EVAL})
+
+    def api_search(self, query: str) -> None:
+        qs = parse_qs(query)
+        q = qs.get("q", [""])[0].strip()[:MAX_Q]
+        mode = qs.get("mode", [DEFAULT_MODE])[0]
+        if not q or mode not in SERVED_MODES:
+            return self._json({"error": "bad query or mode"}, 400)
+        if mode in ("hybrid-llm", "vector-llm"):
+            if not llm.available():
+                return self._json({"error": f"{mode} needs LLM_API_KEY on the server"}, 503)
+            if (why := LIMITER.allow(self._client())):
+                return self._json({"error": why}, 429)
+        k = min(max(int(qs.get("k", ["8"])[0] or 8), 1), 20)
+        try:
+            hits = SEARCHER.search(q, mode, k)
+        except RuntimeError as e:                      # embedding API down / out of quota
+            return self._json({"error": str(e)}, 502)
+        self._json({"q": q, "mode": mode, "hits": [hit_json(h, i) for i, h in enumerate(hits, 1)]})
+
+    def api_answer(self) -> None:
         if not llm.available():
             return self._json({"error": "no LLM_API_KEY configured on the server"}, 503)
         try:
@@ -163,7 +186,10 @@ class Handler(BaseHTTPRequestHandler):
         try:
             a = answer(q, SEARCHER)
         except RuntimeError as e:
-            return self._json({"error": str(e)}, 502)
+            print(f"answer failed: {e}")                  # details stay in the server log
+            busy = "429" in str(e)
+            return self._json({"error": "The answer service is busy. Please try again in a few minutes."
+                               if busy else "The answer service is not available right now."}, 502)
         return self._json({"q": q, "answer": a.text, "cited": a.cited, "invalid": a.invalid,
                            "sources": [hit_json(h, i) for i, h in enumerate(a.sources, 1)]})
 
@@ -172,14 +198,12 @@ class Handler(BaseHTTPRequestHandler):
 
 
 def main() -> None:
-    global SEARCHER, EVAL
     ap = argparse.ArgumentParser()
     ap.add_argument("--host", default="127.0.0.1")
     ap.add_argument("--port", type=int, default=8765)
     args = ap.parse_args()
-    SEARCHER = Searcher()
-    SEARCHER.search("warm up", DEFAULT_MODE, 1)          # load the model and BM25 before serving
-    EVAL = eval_summary(DEFAULT_MODE)
+    init()
+    SEARCHER.search("warm up", DEFAULT_MODE, 1)          # load the model before serving
     print(f"sec-rag on http://{args.host}:{args.port}  (LLM answers: {'on' if llm.available() else 'off'})")
     ThreadingHTTPServer((args.host, args.port), Handler).serve_forever()
 

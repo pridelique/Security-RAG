@@ -60,17 +60,27 @@ def chat(messages: list[dict], temperature: float = 0.0, max_tokens: int = 1024,
         cfg["LLM_BASE_URL"].rstrip("/") + "/chat/completions", data=json.dumps(payload).encode(), method="POST",
         headers={"Authorization": f"Bearer {cfg['LLM_API_KEY']}", "Content-Type": "application/json",
                  "User-Agent": "sec-rag"})
+    # A serverless host stops the request after a fixed time, so it sets a total budget here.
+    budget = float(os.environ.get("LLM_BUDGET", 0)) or None
+    start = time.monotonic()
     for attempt in range(retries + 1):
+        left = budget - (time.monotonic() - start) if budget else 90
         try:
-            with urllib.request.urlopen(req, timeout=90) as resp:
+            with urllib.request.urlopen(req, timeout=max(left, 1)) as resp:
                 data = json.load(resp)
             break
         except urllib.error.HTTPError as e:
-            if e.code in (429, 500, 502, 503) and attempt < retries:
-                wait = float(e.headers.get("retry-after") or 0) or 2 ** (attempt + 2)
+            body = e.read()[:300]
+            if e.code == 429 and b"per day" in body and not fast and cfg["LLM_FAST_MODEL"] != model:
+                # daily quota of the big model is used up: the small model has its own quota
+                return chat(messages, temperature, max_tokens, fast=True, retries=retries)
+            wait = float(e.headers.get("retry-after") or 0) or 2 ** (attempt + 2)
+            if e.code in (429, 500, 502, 503) and attempt < retries and (not budget or left - wait > 5):
                 time.sleep(min(wait, 60))          # free tiers have tight per-minute token limits
                 continue
-            raise RuntimeError(f"LLM API error {e.code}: {e.read()[:300]!r}") from None
+            raise RuntimeError(f"LLM API error {e.code}: {body!r}") from None
+        except (urllib.error.URLError, TimeoutError) as e:
+            raise RuntimeError(f"LLM service unavailable ({e})") from None
     content = data["choices"][0]["message"].get("content") or ""
     if not content.strip():
         raise RuntimeError(f"LLM returned no text (finish_reason={data['choices'][0].get('finish_reason')})")
